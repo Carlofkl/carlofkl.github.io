@@ -326,6 +326,7 @@
     /* Traditional one-page academic resume, following the supplied reference. */
     .cv.classic { display: block; padding: 8mm 0; }
     .classic .page {
+      position: relative;
       height: 297mm;
       min-height: 297mm;
       padding: 2mm 12mm 7mm;
@@ -334,6 +335,19 @@
     .classic header { margin-bottom: 2.2mm; }
     .classic h1 { color: #111; font-size: 15pt; letter-spacing: 0; }
     .classic .contact { margin-top: 1.1mm; color: #111; font-family: Georgia, "Times New Roman", serif; font-size: 7.7pt; }
+    .classic .homepage-qr {
+      position: absolute;
+      top: 0.8mm;
+      right: 12mm;
+      width: 16mm;
+      text-align: center;
+    }
+    .classic .homepage-qr a { color: #111; border: 0; }
+    .classic .homepage-qr img {
+      display: block;
+      width: 16mm;
+      height: 16mm;
+    }
     .classic .contact span + span::before { color: #111; }
     .classic section { margin-top: 2mm; }
     .classic h2 {
@@ -479,6 +493,11 @@
           <span><a href="https://scholar.google.com/citations?user=CCdeEeQAAAAJ&amp;hl=en">Google Scholar</a></span>
         </div>
       </header>
+      <div class="homepage-qr" aria-label="QR code for Kailai Feng's homepage">
+        <a href="https://carlofkl.github.io/">
+          <img src="img/homepage-qr.png" alt="QR code linking to carlofkl.github.io">
+        </a>
+      </div>
 
       <section class="classic-education" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
