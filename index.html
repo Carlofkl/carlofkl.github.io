@@ -13,45 +13,43 @@
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="assets/css/academicons.css"/>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" integrity="sha512-MoRNloxbStBcD8z3M/2BmnT+rg4IsMxPkXaGh2zD6LGNNFE80W3onsAhRcMAMrSoyWL9xD7Ert0men7vR8LUZg==" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/site-nav.css">
     <meta http-equiv="cleartype" content="on">
+    <style>
+      .footer-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .update-badge {
+        display: inline-flex;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #555;
+        color: white;
+        font: 11px/20px Verdana, sans-serif;
+      }
+      .update-badge span, .update-badge time { padding: 0 6px; }
+      .update-badge time { background: #3676a8; }
+    </style>
   </head>
   
   <body>
-    <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
+    <nav class="site-nav" aria-label="Main">
       <div class="container">
-        <div class="collapse navbar-collapse text-right" id="navbarNav">
-          <ul class="navbar-nav ml-auto flex-nowrap">
-            <li class="nav-item ">
-              <a class="nav-link" href="#top">
-                Home
-              </a>
-            </li>
-            <!-- Other pages -->
-            <li class="nav-item ">
-              <a class="nav-link" href="#News">
-                News
-              </a>
-            </li>
-            <li class="nav-item ">
-              <a class="nav-link" href="#Experiences">
-                Experiences
-              </a>
-            </li>
-            <li class="nav-item ">
-              <a class="nav-link" href="#Publications">
-                Publications
-              </a>
-            </li>
-            <li class="nav-item ">
-              <a class="nav-link" href="#Awards">
-                Awards
-              </a>
-            </li>
-          </ul>
+        <a href="index.html" aria-current="page">Scholar</a>
+        <a href="life.html">Life</a>
+        <div class="section-links">
+          <a href="#News">News</a>
+          <a href="#Experiences">Experiences</a>
+          <a href="#Publications">Publications</a>
+          <a href="#Awards">Awards</a>
         </div>
       </div>
     </nav>
-    
+
     <div id="main" role="main">
       <div class="sidebar sticky">
         <div itemscope itemtype="http://schema.org/Person">
@@ -67,10 +65,8 @@
               <li><a href="https://github.com/Carlofkl" target="_blank" rel="noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
               <li><a href="https://scholar.google.com/citations?user=CCdeEeQAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><i class="fas fa-fw fa-graduation-cap"></i> Google Scholar</a></li>
               <li><a href="https://www.linkedin.com/in/klfeng1206" target="_blank" rel="noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-              <li><a href="Kailai_Feng_Academic_CV.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-fw fa-file-alt" aria-hidden="true"></i> Academic CV</a></li>
             </ul>
           </div>
-          <!-- <div style="width: 80px; margin-top: 12px;"><img src="https://visitor-badge.glitch.me/badge?page_id=tyhuang0428.github.io" alt="visitors"></div> -->
         </div>
       </div>
       
@@ -88,8 +84,10 @@
             </p>
 
             <h5 id="News">News</h5>
-            <ul>
-              <li>[2026.08] DreamLite is accepted by ECCV 2026.</li>
+            <ul id="news-list" aria-labelledby="News" tabindex="0" style="overflow-y: auto; max-height: 10em;">
+              <li>[2026.12] One paper was accepted at ICLR 2027.</li>
+              <li>[2026.11] We released <a href="https://echrao.github.io/DreamLite2/" target="_blank" rel="noopener noreferrer">DreamLite2</a> and its companion benchmark, <a href="https://carlofkl.github.io/MoI-Bench-project/" target="_blank" rel="noopener noreferrer">MoI-Bench</a>.</li>
+              <li>[2026.06] DreamLite is accepted by ECCV 2026.</li>
               <li>[2026.03] 🎉 We have released the project page for <strong>DreamLite</strong>! You can find the code, demos, and more details <a href="https://carlofkl.github.io/dreamlite/" target="_blank">here</a>.</li>
               <li>[2025.09] One paper is accepted by WACV 2026.</li>
               <li>[2025.09] Started an internship at ByteDance.</li>
@@ -98,6 +96,19 @@
               <li>[2024.03] One paper is accepted by ICME 2024 Oral.</li>
               <li>[2023.01] One paper is accepted by ICLR 2023.</li>
             </ul>
+
+            <script>
+              const newsList = document.getElementById('news-list');
+              const latestNews = Array.from(newsList.children).slice(0, 5);
+              if (newsList.children.length > 5 && 'ResizeObserver' in window) {
+                const resizeNews = new ResizeObserver(() => {
+                  const first = latestNews[0].getBoundingClientRect();
+                  const last = latestNews[4].getBoundingClientRect();
+                  newsList.style.maxHeight = Math.ceil(last.bottom - first.top) + 'px';
+                });
+                latestNews.forEach(item => resizeNews.observe(item));
+              }
+            </script>
 
             <h5 id="Experiences">Experiences</h5>
             <ul>
@@ -136,6 +147,49 @@
             </ul>
 
             <h5 id="Publications">Publications</h5>
+
+            <!--
+            <div style="width:100%; display: flex; align-items: center; margin-bottom: 1rem;">
+              <div style="flex: 1; min-width: 0;">
+                <img src="img/DreamLite2.png" alt="DreamLite2 architecture with hybrid diffusion transformer blocks" style="width:100%; height:auto;">
+              </div>
+              <div style="flex: 2; padding-left: 2%; padding-right: 1%">
+                <h6 style="font-size:18px;">DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer</h6>
+                <p style="font-size:16px;">
+                  H Rao, <b>Kailai Feng</b>, Y Wei, B Chen, Y Pan, W Zhou, C Liu, X Li, F Zhao, C Shan, J Chauhan, Y Gao, D K Du<br>
+                  <a href="https://echrao.github.io/DreamLite2/" target="_blank" rel="noopener noreferrer">[Project Page]</a>
+                </p>
+              </div>
+            </div>
+            -->
+
+            <div style="width:100%; display: flex; align-items: center; margin-bottom: 1rem;">
+              <div style="flex: 1; min-width: 0;">
+                <img src="img/Numerosity.png" alt="Visual counting and numerosity skills" style="width:100%; height:auto;">
+              </div>
+              <div style="flex: 2; padding-left: 2%; padding-right: 1%">
+                <h6 style="font-size:18px;">From Symbolic Mapping Failure to Numerosity Specialization in Vision-Language Models</h6>
+                <p style="font-size:16px;">
+                  C Cai, Y He, H Zhu, H Liu, <b>Kailai Feng</b>, L Li, J Chauhan<br>
+                  International Conference on Learning Representations, <i>ICLR 2027</i>
+                </p>
+              </div>
+            </div>
+
+            <!--
+            <div style="width:100%; display: flex; align-items: center; margin-bottom: 1rem;">
+              <div style="flex: 1; min-width: 0;">
+                <img src="img/MoI-Bench.png" alt="MoI-Bench evaluation framework" style="width:100%; height:auto;">
+              </div>
+              <div style="flex: 2; padding-left: 2%; padding-right: 1%">
+                <h6 style="font-size:18px;">MoI-Bench: A Benchmark for Image Generation and Editing on Mobile Devices</h6>
+                <p style="font-size:16px;">
+                  <b>Kailai Feng</b>, H Rao, Y Wei, B Chen, J Li, Y Pan, C Cai, J Chauhan<br>
+                  <a href="https://carlofkl.github.io/MoI-Bench-project/" target="_blank" rel="noopener noreferrer">[Project Page]</a> <a href="https://github.com/Carlofkl/MoI-Bench" target="_blank" rel="noopener noreferrer">[Code]</a>
+                </p>
+              </div>
+            </div>
+            -->
 
             <div style="width:100%; display: flex;">
               <div style="flex: 1 ">
@@ -253,7 +307,12 @@
 
     <div class="page__footer">
       <footer>
-        <div class="page__footer-copyright">&copy; 2026 Kailai Feng. Last updated: Sep. 1, 2026</div>
+        <div class="footer-badges">
+          <span class="update-badge"><span>Updated</span><time datetime="2026-12-25">Dec 25, 2026</time></span>
+          <!-- The first counted view brings the restored total to 2,003. -->
+          <img src="https://hits.sh/carlofkl.github.io/homepage.svg?label=Visits&amp;color=3676a8&amp;style=flat&amp;extraCount=2002" height="20" alt="Visits" referrerpolicy="no-referrer">
+        </div>
+        <div class="page__footer-copyright">&copy; 2026 Kailai Feng.</div>
         <div class="page__footer-copyright">Thanks for the templates from <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a></div>
       </footer>
     </div>

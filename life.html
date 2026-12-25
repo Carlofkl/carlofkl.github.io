@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Life | Kailai Feng</title>
+    <link rel="icon" href="img/3d.svg">
+    <link rel="stylesheet" href="assets/css/site-nav.css">
+    <style>
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .container { max-width: 1600px; margin: auto; padding: 0 4%; }
+      a { text-decoration: none; }
+      main.container { padding-top: 84px; padding-bottom: 32px; }
+      .albums { display: flex; gap: clamp(18px, 4vw, 40px); margin-bottom: 24px; }
+      .albums a { color: #646c74; padding: 10px 0; font-size: 16px; }
+      .albums a:hover { color: #0069d9; }
+      .albums a[aria-current] { color: #171b20; font-weight: 600; border-bottom: 2px solid #0069d9; }
+      .gallery { display: flex; flex-wrap: wrap; align-items: start; gap: 12px; --columns: 4; }
+      @media (min-width: 1400px) {
+        .gallery { --columns: 5; }
+      }
+      @media (max-width: 959px) {
+        .gallery { --columns: 3; }
+      }
+      .gallery button {
+        padding: 0; border: 0; min-width: 0; cursor: zoom-in; text-align: left;
+        position: relative; overflow: hidden; display: block; background: transparent;
+      }
+      .gallery img { width: 100%; display: block; transition: transform 0.4s ease; }
+      .gallery span {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 48px 18px 16px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        color: white;
+        font-size: 16px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .gallery button:is(:hover, :focus-visible) img { transform: scale(1.05); }
+      .gallery button:is(:hover, :focus-visible) span { opacity: 1; }
+      @media (hover: none) {
+        .gallery span { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gallery img, .gallery span { transition: none; }
+        .gallery button:is(:hover, :focus-visible) img { transform: none; }
+      }
+      .gallery, #viewer { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+      .gallery img, #viewer img { -webkit-user-drag: none; }
+      html:has(#viewer[open]) { overflow: hidden; }
+      #viewer {
+        border: 0; padding: 0; margin: 0; max-width: none; max-height: none;
+        width: 100%; height: 100%; background: transparent; color: white;
+      }
+      #viewer::backdrop { background: rgba(10, 12, 16, .94); }
+      #viewer[open] { display: grid; place-items: center; }
+      #viewer img { max-width: 92vw; max-height: 84vh; max-height: 84dvh; touch-action: pan-y pinch-zoom; }
+      #viewer button {
+        position: absolute; width: 46px; height: 46px; border: 0; border-radius: 50%;
+        background: rgba(0,0,0,.45); color: white; font: 32px/1 sans-serif; cursor: pointer;
+      }
+      #viewer button:hover { background: rgba(80,80,80,.8); }
+      #previous { left: 12px; }
+      #next { right: 12px; }
+      #close { right: 12px; top: 12px; }
+      #position { position: absolute; bottom: 2.5%; font-size: 14px; pointer-events: none; }
+      .empty-message, .preview { color: #68717a; font-size: 13px; }
+      .preview { margin: 1rem 0; }
+      @media (max-width: 640px) {
+        .gallery { --columns: 2; gap: 8px; }
+        .gallery span { padding: 28px 8px 8px; font-size: 13px; }
+        .albums a { font-size: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Main">
+      <div class="container">
+        <a href="index.html">Scholar</a>
+        <a href="life.html" aria-current="page">Life</a>
+      </div>
+    </nav>
+    <main class="container">
+      <nav class="albums" aria-label="Photo albums">
+        <a href="#photography" aria-current="true">Photography</a>
+        <a href="#section-b">Section B</a>
+        <a href="#section-c">Section C</a>
+      </nav>
+      <section class="gallery" aria-label="Photography"></section>
+      <p class="empty-message" hidden>Photos coming soon.</p>
+      <div class="preview" hidden>
+        <label>Preview local img/life folder <input type="file" webkitdirectory multiple></label>
+      </div>
+    </main>
+    <dialog id="viewer" aria-label="Photo preview">
+      <img alt="" draggable="false">
+      <button id="close" aria-label="Close" autofocus>×</button>
+      <button id="previous" aria-label="Previous photo">‹</button>
+      <button id="next" aria-label="Next photo">›</button>
+      <span id="position" aria-live="polite"></span>
+    </dialog>
+    <script src="assets/gallery.js"></script>
+  </body>
+</html>
