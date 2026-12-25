@@ -1,11 +1,16 @@
 const localPhotography = [
+  "photography/Beijing, China/23088BB1-7470-4D1E-A384-917B4D339316_1_102_o.jpeg",
+  "photography/Beijing, China/2A3E5009-01F2-4A32-AEB0-EE086E03CDFA_1_105_c.jpeg",
+  "photography/Beijing, China/8CEB1CE7-36AD-48FA-848F-0F4885C30E4F_1_102_o.jpeg",
   "photography/Beijing, China/9E1CB6CD-AD6B-420D-AC61-E9E669B02E5E_4_5005_c.jpeg",
+  "photography/Beijing, China/E85C7943-2080-48D5-A098-3446D7EA1886_1_102_o.jpeg",
   "photography/Bergen, Norway/1EE61E77-EE2F-4110-8978-FD1201AFAA12_1_105_c.jpeg",
   "photography/Bergen, Norway/260F53D7-3151-4299-867A-22E8DF2385D4_1_105_c.jpeg",
   "photography/Bergen, Norway/62BCC107-5118-4183-AF9B-D163960379B0_1_102_o.jpeg",
   "photography/Bergen, Norway/A833CA2E-1B12-48C6-8302-D64C042E9B4F_1_105_c.jpeg",
   "photography/Bergen, Norway/F67817FB-BEA6-4F10-82B9-F52FB8DED2BB_1_102_o.jpeg",
   "photography/Hainan, China/779055E1-E3D9-4AB1-90FE-66997D54DC6A_1_105_c.jpeg",
+  "photography/Hainan, China/VCG211586894263.jpg",
   "photography/Harbin, China/02.jpg",
   "photography/Harbin, China/04.jpg",
   "photography/Harbin, China/05.jpg",
@@ -27,11 +32,13 @@ const localPhotography = [
   "photography/Sichuan, China/16.jpg",
   "photography/Sichuan, China/19A1E4E9-321A-4D13-BD3F-768A24A46115_4_5005_c.jpeg",
   "photography/Sichuan, China/34421271-2F41-418B-B3F9-8084008C56BE_4_5005_c.jpeg",
+  "photography/Sichuan, China/VCG211488598575.jpg",
   "photography/Toronto, Canada/08.jpg",
   "photography/Toronto, Canada/15.jpg",
   "photography/Wuxi, China/12.jpg",
   "photography/Xinjiang, China/70E83895-5BB4-421A-ABBD-378F61F0F64A_4_5005_c.jpeg",
-  "photography/Xinjiang, China/F8260EFA-2F7F-4681-8F4B-E21442A6DE25_4_5005_c.jpeg"
+  "photography/Xinjiang, China/F8260EFA-2F7F-4681-8F4B-E21442A6DE25_4_5005_c.jpeg",
+  "photography/Xinjiang, China/VCG211587083276.jpg"
 ];
 
 const tabs = Array.from(document.querySelectorAll('.albums a'));
